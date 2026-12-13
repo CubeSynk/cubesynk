@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CubeSynk Scorecard - reference components</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+</head>
+<body>
+<div class="page">
+  <header class="form-head">
+    <a class="brand" href="#" aria-label="CubeSynk home">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="brand-name">CUBESYNK</span>
+    </a>
+    <span class="label form-id">Form CS-1 · Timer backup converter</span>
+    <nav class="nav" aria-label="Main">
+      <a href="#" aria-current="page">Convert</a><a href="#">Format</a><a href="#">Docs</a><a href="#">GitHub</a>
+    </nav>
+  </header>
+
+  <section class="stack" aria-labelledby="s1">
+    <h2 class="step" id="s1"><b>1</b><span class="label">Drop your backups</span></h2>
+    <div class="drops">
+      <div class="drop" role="button" tabindex="0" aria-label="Drop zone, idle">
+        <span class="label">Idle</span>
+        <h3>Drop backup files here</h3>
+        <div class="apps"><span>csTimer</span><span>Twisty Timer</span><span>NexusTimer</span><span>.cubesynk.json</span></div>
+        <p class="sub">or <a href="#">choose files</a>. Nothing leaves this device.</p>
+      </div>
+      <div class="drop dragging" aria-label="Drop zone, dragging">
+        <span class="label">Dragging</span>
+        <h3>Let go to read 2 files</h3>
+        <p class="sub">Read here, in your browser.</p>
+      </div>
+      <div class="drop" aria-label="Drop zone, reading" aria-busy="true">
+        <span class="label">Reading</span>
+        <h3>cstimer_20261212.txt</h3>
+        <div><div class="tally" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+        <p class="mono sub">1,204 / 2,010 solves</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stack" aria-labelledby="s2">
+    <h2 class="step" id="s2"><b>2</b><span class="label">Sources</span></h2>
+    <table>
+      <thead><tr><th>App</th><th>File</th><th class="num">Sessions</th><th class="num">Solves</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>csTimer</td><td class="mono">cstimer_20261212_194708.txt</td><td class="num">1</td><td class="num">59</td><td><span class="status-ok">✓ READ</span></td></tr>
+        <tr><td>NexusTimer</td><td class="mono">nexus-backup.json</td><td class="num">3</td><td class="num">6</td><td><span class="status-ok">✓ READ</span> <span class="sub">2 deleted solves skipped</span></td></tr>
+        <tr class="rejected"><td>?</td><td class="mono">notes.txt</td><td class="num">–</td><td class="num">–</td><td><span class="status-bad">✕ REJECTED</span><br><span class="sub">Not a timer backup CubeSynk knows.</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="stack" aria-labelledby="s3">
+    <h2 class="step" id="s3"><b>3</b><span class="label">Sessions</span></h2>
+    <table>
+      <thead><tr><th>Puzzle</th><th>Session</th><th class="num">Solves</th><th>Dates</th><th class="num">Best</th><th class="num">Mean</th></tr></thead>
+      <tbody>
+        <tr><td>3x3</td><td>Main 3x3</td><td class="num">59</td><td class="mono sub">2022-05-11 → 2022-07-22</td><td class="num"><span class="pb" title="Personal best">24.60</span></td><td class="num">38.45</td></tr>
+        <tr><td>3x3</td><td>OH practice</td><td class="num">12</td><td class="mono sub">2026-12-01 → 2026-12-12</td><td class="num">41.02</td><td class="num">52.88</td></tr>
+        <tr><td>Pyraminx</td><td>Pyra</td><td class="num">8</td><td class="mono sub">2026-12-10 → 2026-12-12</td><td class="num">3.02</td><td class="num">5.11 <span class="pen">+2</span></td></tr>
+        <tr><td>3x3 BLD</td><td>Blind</td><td class="num">4</td><td class="mono sub">2026-12-12</td><td class="num">1:58.40</td><td class="num"><span class="pen">DNF</span></td></tr>
+      </tbody>
+    </table>
+    <div class="row">
+      <div class="note"><span class="label">Judge's note</span>59 solves appeared in two files and were kept once. Most precise date kept.</div>
+      <span class="stamp">Verified<small>59 / 59 matched</small></span>
+    </div>
+  </section>
+
+  <section class="stack" aria-labelledby="s4">
+    <h2 class="step" id="s4"><b>4</b><span class="label">Export</span></h2>
+    <div class="row" style="align-items: stretch; gap: var(--space-8)">
+      <div class="stackmat" role="img" aria-label="83 solves ready">
+        <output>83</output>
+        <span class="label">Solves ready</span>
+      </div>
+      <fieldset class="options" style="flex: 1; margin: 0; padding: 0">
+        <legend class="label" style="padding-bottom: var(--space-2)">Target app</legend>
+        <label class="option"><input type="radio" name="t" checked><span><strong>CubeSynk</strong><br><span class="sub">Everything kept.</span></span></label>
+        <label class="option"><input type="radio" name="t"><span><strong>csTimer</strong><br><span class="sub">Replaces all csTimer data on import.</span></span></label>
+        <label class="option"><input type="radio" name="t"><span><strong>Twisty Timer</strong><br><span class="sub">Loses phase times (12 solves).</span></span></label>
+        <label class="option"><input type="radio" name="t"><span><strong>NexusTimer</strong><br><span class="sub">Loses 3x3 with feet (4 solves).</span></span></label>
+      </fieldset>
+    </div>
+    <div class="row">
+      <button class="btn btn-judge" type="button">Download for CubeSynk</button>
+      <button class="btn btn-primary" type="button">Add more files</button>
+      <button class="btn" type="button">Start over <kbd>Esc</kbd></button>
+    </div>
+  </section>
+
+  <footer class="form-foot">
+    <p>Your files never leave this browser.</p>
+    <p class="label">Judge's signature <span class="sig"></span> · MIT · v0.3</p>
+  </footer>
+</div>
+</body>
+</html>

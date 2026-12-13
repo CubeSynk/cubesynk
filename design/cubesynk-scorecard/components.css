@@ -1,0 +1,105 @@
+/* CubeSynk Scorecard components. Requires tokens.css. */
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--bg); color: var(--fg); }
+body { margin: 0; font: 400 var(--text-base)/var(--leading-body) var(--font-body); }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 800; letter-spacing: var(--tracking-display); line-height: var(--leading-tight); margin: 0; }
+p { margin: 0; }
+a { color: inherit; text-underline-offset: 3px; }
+.page { max-width: var(--container-max); margin: 0 auto; padding: 0 var(--container-gutter-desktop); }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.label { font: 600 var(--text-xs)/1.2 var(--font-mono); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--muted); }
+.stack > * + * { margin-top: var(--space-6); }
+section { padding: var(--section-y-desktop) 0 0; }
+
+/* Header: the form's title block */
+.form-head { display: grid; grid-template-columns: auto 1fr auto; align-items: end; gap: var(--space-6); padding: var(--space-6) 0 var(--space-3); border-bottom: var(--rule-heavy) solid var(--fg); }
+.brand { display: flex; align-items: center; gap: var(--space-3); text-decoration: none; }
+.brand-mark { display: grid; grid-template-columns: repeat(3, 8px); gap: 2px; padding: 3px; border: var(--rule-box) solid var(--fg); }
+.brand-mark i { width: 8px; height: 8px; background: var(--fg); }
+.brand-mark i:nth-child(5) { background: var(--accent); }
+.brand-name { font: 800 var(--text-xl)/1 var(--font-display); letter-spacing: 0.02em; }
+.form-id { align-self: end; }
+.nav { display: flex; gap: var(--space-6); }
+.nav a { font: 600 var(--text-xs)/1 var(--font-mono); letter-spacing: var(--tracking-label); text-transform: uppercase; text-decoration: none; padding: var(--space-2) 0; border-bottom: var(--rule-box) solid transparent; }
+.nav a[aria-current="page"], .nav a:hover { border-bottom-color: var(--fg); }
+
+/* Section label: step number in red pen, label, rule to the edge */
+.step { display: flex; align-items: baseline; gap: var(--space-3); }
+.step b { font: 800 var(--text-2xl)/1 var(--font-display); color: var(--accent); }
+.step span { flex: none; }
+.step::after { content: ""; flex: 1; border-bottom: var(--rule-hair) solid var(--fg); transform: translateY(-4px); }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: 0 var(--space-5); border: var(--rule-box) solid var(--fg); background: var(--surface); color: var(--fg); font: 500 var(--text-sm)/1 var(--font-body); cursor: pointer; transition: transform var(--motion-fast) var(--ease-standard), box-shadow var(--motion-fast) var(--ease-standard); }
+.btn:hover { box-shadow: var(--elev-raised); transform: translate(-2px, -2px); }
+.btn:active { box-shadow: none; transform: none; }
+.btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.btn-primary { background: var(--fg); color: var(--bg); }
+.btn-judge { background: var(--accent); border-color: var(--accent); color: var(--accent-on); font-weight: 800; }
+.btn-judge:hover { box-shadow: 4px 4px 0 var(--accent-active); }
+.btn kbd { font: 400 var(--text-xs)/1 var(--font-mono); opacity: 0.7; }
+.row { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; }
+
+/* Drop zone */
+.drops { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-6); }
+.drop { border: var(--rule-box) solid var(--fg); padding: var(--space-6); min-height: 200px; display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-4); background: repeating-linear-gradient(to bottom, transparent 0 27px, color-mix(in oklab, var(--fg), transparent 88%) 27px 28px); }
+.drop h3 { font-size: var(--text-xl); }
+.drop .apps { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+.drop .apps span { font: 600 var(--text-xs)/1 var(--font-mono); letter-spacing: var(--tracking-label); text-transform: uppercase; border: var(--rule-hair) solid var(--fg); padding: 4px 6px; background: var(--bg); }
+.drop.dragging { background: var(--judge-red-wash); border: var(--rule-heavy) solid var(--accent); }
+.drop.dragging h3 { color: var(--accent); }
+.tally { display: flex; gap: 3px; }
+.tally i { width: 10px; height: 18px; border: var(--rule-hair) solid var(--fg); }
+.tally i.on { background: var(--fg); }
+
+/* Scorecard tables */
+table { width: 100%; border-collapse: collapse; }
+caption { text-align: left; padding-bottom: var(--space-2); }
+th { font: 600 var(--text-xs)/1.2 var(--font-mono); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--muted); text-align: left; padding: var(--space-2) var(--space-3); border-bottom: var(--rule-box) solid var(--fg); }
+td { padding: var(--space-3); border-bottom: var(--rule-hair) solid var(--fg); vertical-align: top; }
+td + td, th + th { border-left: var(--rule-hair) solid var(--fg); }
+tbody tr:nth-child(even) td { background: var(--paper-shade); }
+td.num, th.num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.pb { display: inline-block; padding: 0 6px; border: var(--rule-box) solid var(--accent); border-radius: 50%; color: var(--accent); font-weight: 600; }
+.pen { color: var(--accent); font-weight: 600; }
+.status-ok { color: var(--success); font: 600 var(--text-xs)/1 var(--font-mono); letter-spacing: var(--tracking-label); }
+.status-bad { color: var(--accent); font: 600 var(--text-xs)/1 var(--font-mono); letter-spacing: var(--tracking-label); }
+tr.rejected td { background: var(--judge-red-wash) !important; }
+.sub { color: var(--muted); font-size: var(--text-sm); }
+
+/* Judge's note */
+.note { border-left: var(--rule-heavy) solid var(--accent); padding: var(--space-3) var(--space-4); max-width: 60ch; }
+.note .label { color: var(--accent); display: block; margin-bottom: var(--space-1); }
+
+/* Stackmat */
+.stackmat { display: inline-grid; gap: var(--space-2); background: var(--stackmat-body); border-radius: var(--radius-lcd); padding: var(--space-4) var(--space-6); }
+.stackmat output { font: 700 64px/1 var(--font-segment); color: var(--stackmat-segment); font-variant-numeric: tabular-nums; text-shadow: 0 0 12px color-mix(in oklab, var(--stackmat-segment), transparent 60%); }
+.stackmat .label { color: var(--stackmat-label); }
+
+/* Stamp */
+.stamp { display: inline-block; transform: rotate(-4deg); border: var(--rule-heavy) double var(--accent); color: var(--accent); padding: var(--space-2) var(--space-4); font: 800 var(--text-lg)/1.1 var(--font-display); text-transform: uppercase; letter-spacing: 0.06em; }
+.stamp small { display: block; font: 600 var(--text-xs)/1.2 var(--font-mono); letter-spacing: var(--tracking-label); }
+
+/* Export option (radio) */
+.options { display: grid; grid-template-columns: repeat(2, 1fr); border: var(--rule-box) solid var(--fg); }
+.option { display: grid; grid-template-columns: auto 1fr; gap: var(--space-3); padding: var(--space-4); cursor: pointer; border-bottom: var(--rule-hair) solid var(--fg); }
+.option:nth-child(odd) { border-right: var(--rule-hair) solid var(--fg); }
+.option input { appearance: none; width: 18px; height: 18px; margin: 2px 0 0; border: var(--rule-box) solid var(--fg); background: var(--bg); }
+.option input:checked { background: var(--fg); box-shadow: inset 0 0 0 3px var(--bg); }
+.option input:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.option:has(input:checked) { background: var(--paper-shade); }
+.option strong { font: 800 var(--text-lg)/1.2 var(--font-display); }
+
+/* Footer */
+.form-foot { margin-top: var(--section-y-desktop); border-top: var(--rule-box) solid var(--fg); padding: var(--space-4) 0 var(--space-8); display: flex; justify-content: space-between; gap: var(--space-6); flex-wrap: wrap; }
+.sig { display: inline-block; min-width: 140px; border-bottom: var(--rule-hair) solid var(--fg); }
+
+@media (max-width: 720px) {
+  .page { padding: 0 var(--container-gutter-phone); }
+  section { padding-top: var(--section-y-phone); }
+  .form-head { grid-template-columns: 1fr; gap: var(--space-2); }
+  .nav { gap: var(--space-4); }
+  .drops, .options { grid-template-columns: 1fr; }
+  .option:nth-child(odd) { border-right: 0; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

@@ -1,4 +1,4 @@
-/* Scorecard tokens. Source of truth: Figma variables (file linked in docs/interface.md). */
+/* Scorecard tokens. Source of truth: design/cubesynk-scorecard/tokens.css (ADR 0010). */
 :root {
   --paper-base: #f2ebdd;
   --paper-shade: #e8dfcc;

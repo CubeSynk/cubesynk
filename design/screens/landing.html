@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CubeSynk - Landing</title>
+<link rel="stylesheet" href="../cubesynk-scorecard/tokens.css">
+<link rel="stylesheet" href="../cubesynk-scorecard/components.css">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body>
+<div class="page">
+  <header class="form-head">
+    <a class="brand" href="landing.html" aria-label="CubeSynk home">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="brand-name">CUBESYNK</span>
+    </a>
+    <span class="label form-id">Form CS-1 · Timer backup converter</span>
+    <nav class="nav" aria-label="Main">
+      <a href="converter.html">Convert</a><a href="#">Format</a><a href="#">Docs</a><a href="https://github.com/CubeSynk">GitHub</a>
+    </nav>
+  </header>  <main>
+    <section class="lead-grid" aria-labelledby="h">
+      <div>
+        <p class="label">Speedcubing · timer backups</p>
+        <h1 id="h" style="margin-top: var(--space-4)">Every solve on <em>one</em> scorecard.</h1>
+        <p class="lead-copy">Drop backups from csTimer, Twisty Timer and NexusTimer. CubeSynk reads them, joins them, removes duplicates and writes a file any of those apps can import. All in your browser.</p>
+        <div class="row lead-actions">
+          <a class="btn btn-judge" href="converter.html">Start converting</a>
+          <a class="btn" href="#guides">How to export from your app</a>
+        </div>
+      </div>
+      <aside class="time-card" aria-label="Example result">
+        <span class="label">Example · two backups merged</span>
+        <div class="stackmat" role="img" aria-label="2,010 solves">
+          <output>2010</output>
+          <span class="label">Solves on one scorecard</span>
+        </div>
+        <dl>
+          <dt>csTimer</dt><dd>1,520</dd>
+          <dt>Twisty Timer</dt><dd>830</dd>
+          <dt>Duplicates removed</dt><dd class="pen">−340</dd>
+          <dt>Best 3x3</dt><dd><span class="pb">9.40</span></dd>
+        </dl>
+      </aside>
+    </section>
+
+    <section class="stack" aria-labelledby="s-how">
+      <h2 class="step" id="s-how"><b>1</b><span class="label">How it works</span></h2>
+      <ol class="steps4">
+        <li><b>1</b><h3>Drop</h3><p class="sub">Backups from any supported app, several at once.</p></li>
+        <li><b>2</b><h3>Check</h3><p class="sub">Each file's sessions, solves and anything that could not be read.</p></li>
+        <li><b>3</b><h3>Fix</h3><p class="sub">Rename sessions, set the puzzle, merge or drop sessions.</p></li>
+        <li><b>4</b><h3>Export</h3><p class="sub">Pick the app. See what it keeps and loses before you download.</p></li>
+      </ol>
+    </section>
+
+    <section class="stack" aria-labelledby="s-apps">
+      <h2 class="step" id="s-apps"><b>2</b><span class="label">Supported apps</span></h2>
+      <div class="table-box">
+        <table>
+          <thead><tr><th>App</th><th>Reads</th><th>Writes</th><th>Good to know</th></tr></thead>
+          <tbody>
+            <tr><td>csTimer</td><td><span class="status-ok">✓</span> Export to file</td><td><span class="status-ok">✓</span></td><td class="sub">Importing replaces everything in csTimer. Merge first.</td></tr>
+            <tr><td>Twisty Timer</td><td><span class="status-ok">✓</span> Export backup</td><td><span class="status-ok">✓</span></td><td class="sub">No phase times; one session per puzzle and category.</td></tr>
+            <tr><td>NexusTimer</td><td><span class="status-ok">✓</span> Backup</td><td><span class="status-ok">✓</span></td><td class="sub">Deleted solves stay deleted.</td></tr>
+            <tr><td>CubeSynk</td><td><span class="status-ok">✓</span> .cubesynk.json</td><td><span class="status-ok">✓</span></td><td class="sub">Open format. Keeps everything from every app.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="stack" id="guides" aria-labelledby="s-guides">
+      <h2 class="step" id="s-guides"><b>3</b><span class="label">Export guides</span></h2>
+      <div class="row" style="align-items: flex-start; gap: var(--space-8)">
+        <div class="note"><span class="label">Judge's note</span>Your files are read on this device. Nothing is uploaded, there is no account, and the site works offline after the first visit.</div>
+        <p class="guide-links"><a href="#">csTimer →</a><a href="#">Twisty Timer →</a><a href="#">NexusTimer →</a><a href="#">The CubeSynk format →</a></p>
+      </div>
+    </section>
+  </main>  <footer class="form-foot">
+    <p>Your files never leave this browser.</p>
+    <p class="label">Judge's signature <span class="sig"></span> · MIT · v0.3</p>
+  </footer>
+</div>
+</body>
+</html>

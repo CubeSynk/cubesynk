@@ -1,12 +1,17 @@
 # Interface: CubeSynk
 
-The visual design lives in Figma. This document holds the brief, the screen map and the
-states; it deliberately has no colors or fonts of its own.
+The visual design lives in [design/](../design/README.md) as an Open Design design
+system and HTML screens (ADR 0010). This document holds the brief, the screen map and the
+states.
 
-- Figma file: https://www.figma.com/design/RmHclWVN5rh56tvNvxxjiV
+- Design system: [design/cubesynk-scorecard/](../design/cubesynk-scorecard/DESIGN.md)
+  (rules, tokens, components).
+- Screens: [design/screens/](../design/screens/) (landing, converter, export; desktop
+  and mobile from the same file).
 - Rule (NFR-13): no generic template look. Every screen comes from the chosen direction.
 - Chosen direction (2026-12-12): **B, Scorecard**. Directions A (Sticker Grid) and C
-  (Notation) stay on the first Figma page for reference.
+  (Notation) were explored in the first Figma file
+  (https://www.figma.com/design/RmHclWVN5rh56tvNvxxjiV), kept read-only as history.
 
 ## Direction B: Scorecard
 
@@ -30,10 +35,12 @@ Type: Archivo (headings ExtraBold, body Regular/Medium), IBM Plex Mono (box labe
 caps with 8% tracking, data, all times, tabular), Doto (segmented display, 32px or
 larger only; it is unreadable in tables).
 
-Components in Figma (page "01 Design system"): Button (Primary, Judge, Ghost), Section
-label, Export option (radio), Source row (Read, Rejected), Session row (personal best or
-not), Judge's note, Stackmat display, Stamp, Drop zone (Idle, Dragging, Reading).
-Still to draw: Header, Footer, and the screens below in desktop and mobile.
+Components (design/cubesynk-scorecard/components.html): Form header, Footer, Button
+(Primary, Judge, Ghost), Section label, Export option (radio), Source row (Read,
+Rejected), Session row (personal best or not, penalties), Judge's note, Stackmat display,
+Stamp, Drop zone (Idle, Dragging, Reading). Screens drawn: Landing, Converter (sources,
+rejected file, merge note, editable sessions, dropped session, sticky summary), Export
+(target, adjusted and lost report, csTimer replacement warning).
 
 Rules: red marks only what a judge would mark (step numbers, PBs, errors, the one final
 action). Times always in mono with penalties kept visible (`9.40+`, `DNF`). One Stackmat

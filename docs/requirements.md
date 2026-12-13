@@ -35,7 +35,7 @@
 | NFR-08 | Maintainability | ≥ 90% coverage in core; one isolated reader/writer per app | CI |
 | NFR-09 | Availability | Static site at the edge; separate staging and production | post-deploy smoke tests |
 | NFR-10 | Openness | Format, schema and code open (MIT); spec on the docs site | public repositories |
-| NFR-13 | Identity | Visual identity designed in Figma for this product; no generic UI-kit look | design review against the Figma file before each UI PR merges |
+| NFR-13 | Identity | Visual identity designed for this product; no generic UI-kit look | design review against `design/` (ADR 0010) before each UI PR merges |
 | NFR-11 | Language | UI and docs in English; UI strings kept in one module so translation can be added later | code review |
 
 ## Use cases
