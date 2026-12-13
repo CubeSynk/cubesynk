@@ -5,6 +5,39 @@ states; it deliberately has no colors or fonts of its own.
 
 - Figma file: https://www.figma.com/design/RmHclWVN5rh56tvNvxxjiV
 - Rule (NFR-13): no generic template look. Every screen comes from the chosen direction.
+- Chosen direction (2026-12-12): **B, Scorecard**. Directions A (Sticker Grid) and C
+  (Notation) stay on the first Figma page for reference.
+
+## Direction B: Scorecard
+
+Competition day: a WCA scorecard on warm paper, ruled boxes, the judge's red pen, and the
+Stackmat's segmented display for the one big number on a screen.
+
+| Token | Value | Use |
+|---|---|---|
+| `paper/base` | `#F2EBDD` | page background |
+| `paper/shade` | `#E8DFCC` | alternate rows, disabled |
+| `ink/strong` | `#161412` | text, rules, primary buttons |
+| `ink/muted` | `#6E665A` | secondary text, box labels |
+| `judge/red` | `#D7261E` | step numbers, personal bests, the final action, errors |
+| `judge/red-wash` | `#F4D3C8` | rejected file, drag-over |
+| `stackmat/body` / `segment` / `label` | `#1B1D17` / `#E8FF7A` / `#8C9466` | segmented display |
+| `state/ok` | `#2F6B3A` | success marks |
+| space | 4, 8, 12, 16, 20, 24, 32, 40 | gaps and padding |
+| borders | rule 1, box 1.5, heavy 3 | no rounded corners except the Stackmat (6) |
+
+Type: Archivo (headings ExtraBold, body Regular/Medium), IBM Plex Mono (box labels in
+caps with 8% tracking, data, all times, tabular), Doto (segmented display, 32px or
+larger only; it is unreadable in tables).
+
+Components in Figma (page "01 Design system"): Button (Primary, Judge, Ghost), Section
+label, Export option (radio), Source row (Read, Rejected), Session row (personal best or
+not), Judge's note, Stackmat display, Stamp, Drop zone (Idle, Dragging, Reading).
+Still to draw: Header, Footer, and the screens below in desktop and mobile.
+
+Rules: red marks only what a judge would mark (step numbers, PBs, errors, the one final
+action). Times always in mono with penalties kept visible (`9.40+`, `DNF`). One Stackmat
+display per screen at most.
 
 ## Visual brief
 
