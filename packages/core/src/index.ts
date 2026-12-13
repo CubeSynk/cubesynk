@@ -16,6 +16,7 @@ export {
 } from "./model.js";
 export { isPuzzleId, PUZZLE_NAMES, PUZZLES, type PuzzleId } from "./puzzles.js";
 export { type ReadOptions, type ReadResult, readCsTimer } from "./readers/cstimer.js";
+export { isTwistyHeader, readTwisty } from "./readers/twisty.js";
 export type { ReadReport } from "./report.js";
 
 /** Version of the CubeSynk document format this library reads and writes. */
