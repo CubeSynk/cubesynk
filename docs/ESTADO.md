@@ -10,8 +10,8 @@ arquivo fica em português por ser a nota de trabalho.
 | 1. Descoberta e requisitos | feita | `vision.md`, `requirements.md`, `research/formats.md`. NXTimer = NexusTimer |
 | 2. Design e plano de execução | em andamento: direção B escolhida; tokens, estilos e 9 componentes no Figma; faltam cabeçalho, rodapé e telas (limite de chamadas do Figma Starter) | `architecture.md`, `data-model.md`, `adr/0001-0009`, `interface.md` + `design/prototype/`, `security.md`, `processes.md`, `execution-plan.md` |
 | 3. GitHub: org, repos, kanban | feita | org, 3 repos, 33 issues, Project v2 #1 com campos; faltam as visões do quadro (só pela interface) |
-| 4. Fundação e pipelines | em andamento | monorepo, CI, segurança e ruleset prontos (#2-#5); faltam Vercel (#6, precisa do VERCEL_TOKEN), DNS (#7), release (#8), site de docs (#9), perfil da org (#10) |
-| 5. Implementação | em andamento | núcleo: formato v1 + JSON Schema (#12), leitores csTimer, Twisty, Nexus (#13-#15) e detecção (#16), ver `readers.md`. Próximo: escritores (#20), merge (#21), relatório (#22) |
+| 4. Fundação e pipelines | em andamento | monorepo, CI, segurança e ruleset prontos (#2-#5); Vercel pronto (#6: projetos, domínios, deploy por API REST, preview em PR, staging no main, produção com aprovação, smoke test); DNS (#7) bloqueado pelo filtro de IP do token do Cloudflare, release (#8), site de docs (#9), perfil da org (#10) |
+| 5. Implementação | em andamento | núcleo: formato v1 + JSON Schema (#12), leitores csTimer, Twisty, Nexus (#13-#15) e detecção (#16), ver `readers.md`. escritores (#20) e merge com deduplicação (#21) prontos. Próximo: relatório (#22) |
 | 6. Entrega | pendente | |
 
 ## Decisões do usuário (2026-12-12)
@@ -36,6 +36,7 @@ Ver "Needs from the owner" em `execution-plan.md`.
 
 ## Próximo passo
 
-- Escritores (#20) e merge com deduplicação (#21).
-- Figma: cabeçalho, rodapé e telas quando o limite de chamadas voltar.
+- Relatório de conversão (#22).
+- Design: o usuário pediu para migrar do Figma para o Open Design (nexu-io/open-design, Apache-2.0). Aguarda autorização para baixar e instalar o app desktop (Windows, 444 MB). As telas (#23) e o app (#24-#28) dependem disso.
+- DNS (#7): remover o filtro de IP do token do Cloudflare.
 - Fixtures reais do Twisty Timer e do NexusTimer (#17): faltam os arquivos.
