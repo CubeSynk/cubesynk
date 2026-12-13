@@ -1,3 +1,4 @@
+export { type DetectedFormat, detect, read, UnknownFormatError } from "./detect.js";
 export {
   APPS,
   type AppId,
