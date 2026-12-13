@@ -1,6 +1,6 @@
 # Estado do projeto CubeSynk
 
-Atualizado em: 2026-12-12. Lido no início de cada sessão; atualizado ao fim de cada fase.
+Atualizado em: 2026-12-12 (noite). Lido no início de cada sessão; atualizado ao fim de cada fase.
 Processo: skill `yamsol-skills:projeto-completo`. Projeto em inglês (UI e docs); este
 arquivo fica em português por ser a nota de trabalho.
 
@@ -9,9 +9,9 @@ arquivo fica em português por ser a nota de trabalho.
 | 0. Pré-requisitos | feita, com pendência | org CubeSynk, gh com escopos, secrets Cloudflare na org (token só para DNS). Conectores conferidos: `ferramentas.md` |
 | 1. Descoberta e requisitos | feita | `vision.md`, `requirements.md`, `research/formats.md`. NXTimer = NexusTimer |
 | 2. Design e plano de execução | em andamento: direção B escolhida; tokens, estilos e 9 componentes no Figma; faltam cabeçalho, rodapé e telas (limite de chamadas do Figma Starter) | `architecture.md`, `data-model.md`, `adr/0001-0009`, `interface.md` + `design/prototype/`, `security.md`, `processes.md`, `execution-plan.md` |
-| 3. GitHub: org, repos, kanban | pendente | |
-| 4. Fundação e pipelines | pendente | |
-| 5. Implementação | pendente | |
+| 3. GitHub: org, repos, kanban | feita | org, 3 repos, 33 issues, Project v2 #1 com campos; faltam as visões do quadro (só pela interface) |
+| 4. Fundação e pipelines | em andamento | monorepo, CI, segurança e ruleset prontos (#2-#5); faltam Vercel (#6, precisa do VERCEL_TOKEN), DNS (#7), release (#8), site de docs (#9), perfil da org (#10) |
+| 5. Implementação | em andamento | núcleo: formato v1 + JSON Schema (#12), leitores csTimer, Twisty, Nexus (#13-#15) e detecção (#16), ver `readers.md`. Próximo: escritores (#20), merge (#21), relatório (#22) |
 | 6. Entrega | pendente | |
 
 ## Decisões do usuário (2026-12-12)
@@ -36,4 +36,6 @@ Ver "Needs from the owner" em `execution-plan.md`.
 
 ## Próximo passo
 
-- Aprovação do plano de execução → fase 3.
+- Escritores (#20) e merge com deduplicação (#21).
+- Figma: cabeçalho, rodapé e telas quando o limite de chamadas voltar.
+- Fixtures reais do Twisty Timer e do NexusTimer (#17): faltam os arquivos.
