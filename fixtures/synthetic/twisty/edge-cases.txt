@@ -1,0 +1,11 @@
+﻿Puzzle,Category,Time(millis),Date(millis),Scramble,Penalty,Comment
+"333";"Normal";"10423";"1765569600000";"R U R' U'";"0";""
+"333";"Normal";"14011";"1765569660000";"F2 D";"1";"stackmat; +2 on the cross"
+"333";"Normal";"30000";"1765569720000";"B2";"2";"line one
+line two"
+"333";"OH practice";"25000";"1765569800000";"U";"0";""
+"pyra";"Normal";"3020";"1765569900000";"R L U";"0";"said ""wow"""
+"222";"Normal";"oops";"1765570000000";"R";"0";""
+"222";"Normal";"1500";"1765570001000";"R";"1";""
+"weird";"Normal";"9000";"1765570100000";"";"0";""
+"333";"Normal";"9000"
