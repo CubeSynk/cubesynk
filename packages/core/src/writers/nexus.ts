@@ -28,10 +28,14 @@ const CATEGORY_FOR: Partial<Record<PuzzleId, string>> = {
   clock: "Clock",
 };
 
+/** Web Crypto UUID: available in browsers, workers and Node; core does not depend on DOM types. */
+const randomId = (): string =>
+  (globalThis as unknown as { crypto: { randomUUID(): string } }).crypto.randomUUID();
+
 /** Write a NexusTimer backup: one cube per session. */
 export function writeNexus(doc: CubeSynkDocument, options: WriteOptions = {}): WriteResult {
   const now = (options.now ?? (() => new Date()))();
-  const newId = options.newId ?? (() => crypto.randomUUID());
+  const newId = options.newId ?? randomId;
   const report = new WriteReportBuilder();
   const cubes: unknown[] = [];
   let solveCount = 0;
