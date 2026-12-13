@@ -1,5 +1,13 @@
 export { type DetectedFormat, detect, read, UnknownFormatError } from "./detect.js";
 export {
+  MATCH,
+  type MergeOptions,
+  type MergeReport,
+  type MergeResult,
+  merge,
+  sameSolve,
+} from "./merge.js";
+export {
   APPS,
   type AppId,
   type CubeSynkDocument,
