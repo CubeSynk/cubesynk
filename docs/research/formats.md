@@ -41,7 +41,9 @@ Full export ("Export to file") is one JSON object:
   - Optional `extra`: reconstruction (`"R@120 U@340 ..."`, puzzle type, move count) from
     smart cubes.
 - `properties.sessionData`: a **string** of JSON with per-session metadata keyed by
-  index: `name`, `opt` (`scrType`, `phases`...), `rank` (order), `stat`, `date`. Older
+  index: `name` (a string, or a number in default sessions), `opt` (`scrType`,
+  `phases`...; empty means 3x3), `rank` (order), `stat` (`[count, DNFs, mean]`, the mean
+  computed on times truncated to hundredths), `date`. Older
   versions keep `scr` and `phases` directly on the session object.
 - `properties` also holds every app setting.
 - Importing a full backup **erases csTimer's current data** (the code clears
