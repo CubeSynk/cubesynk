@@ -1,0 +1,113 @@
+[
+  {
+    "id": "cube-a",
+    "name": "Main 3x3",
+    "category": "3x3",
+    "createdAt": 1765000000000,
+    "favorite": true,
+    "solves": {
+      "session": [
+        {
+          "id": "s4",
+          "startTime": 1765569890000,
+          "endTime": 1765569900000,
+          "scramble": "U",
+          "time": 10000,
+          "plus2": false,
+          "bookmark": true,
+          "rating": 5,
+          "cubeId": "cube-a"
+        }
+      ],
+      "all": [
+        {
+          "id": "s1",
+          "startTime": 1765569590000,
+          "endTime": 1765569600000,
+          "scramble": "R U R' U'",
+          "time": 10423,
+          "plus2": false,
+          "bookmark": false,
+          "rating": 0,
+          "cubeId": "cube-a"
+        },
+        {
+          "id": "s2",
+          "startTime": 1765569648000,
+          "endTime": 1765569660000,
+          "scramble": "F2 D",
+          "time": 14011,
+          "plus2": true,
+          "bookmark": false,
+          "rating": 0,
+          "cubeId": "cube-a",
+          "comment": "+2"
+        },
+        {
+          "id": "s3",
+          "startTime": 1765569690000,
+          "endTime": 1765569720000,
+          "scramble": "B2",
+          "time": 30000,
+          "plus2": false,
+          "dnf": true,
+          "bookmark": false,
+          "rating": 0,
+          "cubeId": "cube-a"
+        },
+        {
+          "id": "s5",
+          "startTime": 1765569990000,
+          "endTime": 1765570000000,
+          "scramble": "D",
+          "time": 9000,
+          "plus2": false,
+          "isDeleted": true,
+          "cubeId": "cube-a"
+        },
+        {
+          "id": "s4",
+          "startTime": 1765569890000,
+          "endTime": 1765569900000,
+          "scramble": "U",
+          "time": 10000,
+          "plus2": false,
+          "cubeId": "cube-a"
+        }
+      ]
+    }
+  },
+  {
+    "id": "cube-b",
+    "name": "Pyra",
+    "category": "Pyraminx",
+    "createdAt": 1765000000000,
+    "favorite": false,
+    "solves": {
+      "session": [],
+      "all": [
+        {
+          "id": "p1",
+          "startTime": 1765569000000,
+          "endTime": 1765569003020,
+          "scramble": "R L U",
+          "time": 3020,
+          "plus2": false,
+          "cubeId": "cube-b"
+        },
+        "junk",
+        { "id": "p2", "time": -1, "plus2": false }
+      ]
+    }
+  },
+  {
+    "id": "cube-c",
+    "name": "",
+    "category": "Gear cube",
+    "solves": {
+      "all": [{ "id": "g1", "startTime": 1765568000000, "time": 20000, "plus2": false }],
+      "session": "x"
+    }
+  },
+  { "id": "cube-d", "name": "Empty", "category": "2x2", "solves": { "session": [], "all": [] } }
+]
