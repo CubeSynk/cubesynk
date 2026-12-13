@@ -16,20 +16,25 @@
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "schema"
   ],
   "sideEffects": false,
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:coverage": "vitest run --coverage"
+    "test:coverage": "vitest run --coverage",
+    "schema": "cross-env UPDATE_SCHEMA=1 vitest run test/schema.test.ts"
   },
   "dependencies": {
     "valibot": "1.6.0"
   },
   "devDependencies": {
+    "@types/node": "26.6.11",
+    "@valibot/to-json-schema": "1.8.1",
     "@vitest/coverage-v8": "5.1.2",
+    "cross-env": "10.1.0",
     "fast-check": "4.11.0",
     "typescript": "6.0.3",
     "vitest": "5.1.2"

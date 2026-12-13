@@ -1,0 +1,244 @@
+{
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "format": {
+      "const": "cubesynk"
+    },
+    "version": {
+      "const": 1
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "generator": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "version"
+      ]
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "app": {
+            "enum": [
+              "cstimer",
+              "twisty",
+              "nexus",
+              "cubedesk",
+              "cubesynk",
+              "unknown"
+            ],
+            "type": "string"
+          },
+          "fileName": {
+            "type": "string"
+          },
+          "readAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "solveCount": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "id",
+          "app",
+          "readAt"
+        ]
+      }
+    },
+    "sessions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string"
+          },
+          "puzzle": {
+            "enum": [
+              "333",
+              "222",
+              "444",
+              "555",
+              "666",
+              "777",
+              "333oh",
+              "333bf",
+              "444bf",
+              "555bf",
+              "333mbf",
+              "333fm",
+              "333ft",
+              "pyram",
+              "skewb",
+              "minx",
+              "sq1",
+              "clock",
+              "other"
+            ],
+            "type": "string"
+          },
+          "variant": {
+            "type": "string"
+          },
+          "order": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "origins": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "ref": {
+                  "type": "string"
+                },
+                "ext": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string"
+                  },
+                  "additionalProperties": {}
+                }
+              },
+              "required": [
+                "source"
+              ]
+            }
+          },
+          "solves": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "at": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "time": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "penalty": {
+                  "enum": [
+                    "none",
+                    "plus2",
+                    "dnf"
+                  ],
+                  "type": "string"
+                },
+                "scramble": {
+                  "type": "string"
+                },
+                "comment": {
+                  "type": "string"
+                },
+                "phases": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "multi": {
+                  "type": "object",
+                  "properties": {
+                    "solved": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "attempted": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "solved",
+                    "attempted"
+                  ]
+                },
+                "origins": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "ref": {
+                        "type": "string"
+                      },
+                      "ext": {
+                        "type": "object",
+                        "propertyNames": {
+                          "type": "string"
+                        },
+                        "additionalProperties": {}
+                      }
+                    },
+                    "required": [
+                      "source"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "at",
+                "time",
+                "penalty"
+              ]
+            }
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "puzzle",
+          "order",
+          "solves"
+        ]
+      }
+    }
+  },
+  "required": [
+    "format",
+    "version",
+    "createdAt",
+    "sources",
+    "sessions"
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://docs.cubesynk.myptr.cc/schema/v1.json",
+  "title": "CubeSynk document, format v1"
+}
