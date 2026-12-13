@@ -14,12 +14,26 @@ jobs:
     env:
       CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       ZONE: myptr.cc
+      # Set when the token can edit DNS but not read zones.
+      ZONE_ID: ${{ vars.CLOUDFLARE_ZONE_ID }}
     steps:
       - name: Create CNAMEs
         run: |
           set -euo pipefail
-          api() { curl -fsS -H "Authorization: Bearer $CF_TOKEN" -H "Content-Type: application/json" "$@"; }
-          zone=$(api "https://api.cloudflare.com/client/v4/zones?name=$ZONE" | jq -r '.result[0].id')
+          api() {
+            local out
+            out=$(curl -sS -H "Authorization: Bearer $CF_TOKEN" -H "Content-Type: application/json" "$@")
+            if ! echo "$out" | jq -e '.success == true' > /dev/null; then
+              echo "::error::Cloudflare API: $(echo "$out" | jq -c '.errors')" >&2
+              return 1
+            fi
+            echo "$out"
+          }
+          echo "token: $(api https://api.cloudflare.com/client/v4/user/tokens/verify | jq -r '.result.status')"
+          zone="${ZONE_ID:-}"
+          if [ -z "$zone" ]; then
+            zone=$(api "https://api.cloudflare.com/client/v4/zones?name=$ZONE" | jq -r '.result[0].id')
+          fi
           [ -n "$zone" ] && [ "$zone" != null ] || { echo "zone $ZONE not found"; exit 1; }
           while read -r name target; do
             fqdn="$name.$ZONE"
