@@ -16,7 +16,7 @@ export interface ReadResult {
 }
 
 /** csTimer scramble types for each canonical puzzle (ADR 0007). */
-const SCR_TYPES: Record<string, PuzzleId> = {
+export const CSTIMER_SCR_TYPES: Record<string, PuzzleId> = {
   "333": "333",
   "222so": "222",
   "444wca": "444",
@@ -43,7 +43,7 @@ const THREE_BY_THREE =
 
 export function puzzleFromScrType(scrType: string | undefined): PuzzleId | undefined {
   if (scrType === undefined || scrType === "") return "333"; // csTimer's default session type
-  const exact = SCR_TYPES[scrType];
+  const exact = CSTIMER_SCR_TYPES[scrType];
   if (exact) return exact;
   if (THREE_BY_THREE.test(scrType)) return "333";
   return undefined;

@@ -32,3 +32,37 @@ export class ReportBuilder {
     };
   }
 }
+
+export interface Count {
+  what: string;
+  count: number;
+}
+
+/** What happened while writing one target file. Shown to the user before the download. */
+export interface WriteReport {
+  app: AppId;
+  sessions: number;
+  solves: number;
+  /** Values changed to fit the target (rounded dates, +2 folded into the time...). */
+  adjusted: Count[];
+  /** Data the target cannot hold (phases in Twisty Timer...). */
+  lost: Count[];
+}
+
+export class WriteReportBuilder {
+  private readonly adjustedMap = new Map<string, number>();
+  private readonly lostMap = new Map<string, number>();
+
+  adjust(what: string, count = 1): void {
+    if (count > 0) this.adjustedMap.set(what, (this.adjustedMap.get(what) ?? 0) + count);
+  }
+
+  lose(what: string, count = 1): void {
+    if (count > 0) this.lostMap.set(what, (this.lostMap.get(what) ?? 0) + count);
+  }
+
+  build(base: Omit<WriteReport, "adjusted" | "lost">): WriteReport {
+    const list = (m: Map<string, number>) => [...m].map(([what, count]) => ({ what, count }));
+    return { ...base, adjusted: list(this.adjustedMap), lost: list(this.lostMap) };
+  }
+}

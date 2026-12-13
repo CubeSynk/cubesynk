@@ -14,7 +14,7 @@ export const TWISTY_HEADER = [
   "Comment",
 ] as const;
 
-const PUZZLES: Record<string, PuzzleId> = {
+export const TWISTY_PUZZLES: Record<string, PuzzleId> = {
   "333": "333",
   "222": "222",
   "444": "444",
@@ -104,7 +104,7 @@ export function readTwisty(text: string, options: ReadOptions = {}): ReadResult 
   const sessions: Session[] = [];
   let order = 0;
   for (const { puzzleRaw, category, solves } of groups.values()) {
-    let puzzle = PUZZLES[puzzleRaw];
+    let puzzle = TWISTY_PUZZLES[puzzleRaw];
     if (puzzle === undefined) {
       puzzle = "other";
       report.warn(`Twisty Timer puzzle "${puzzleRaw}" is not known; it was marked "Other".`);

@@ -4,7 +4,7 @@ import { type ReadReport, ReportBuilder } from "../report.js";
 import type { ReadOptions, ReadResult } from "./cstimer.js";
 
 /** NexusTimer cube categories, compared case-insensitively (ADR 0007). */
-const CATEGORIES: Record<string, PuzzleId> = {
+export const NEXUS_CATEGORIES: Record<string, PuzzleId> = {
   "2x2": "222",
   "3x3": "333",
   "4x4": "444",
@@ -128,7 +128,7 @@ export function readNexus(text: string, options: ReadOptions = {}): ReadResult {
       return;
     }
     const category = typeof cube.category === "string" ? cube.category : "";
-    let puzzle = CATEGORIES[category.trim().toLowerCase()];
+    let puzzle = NEXUS_CATEGORIES[category.trim().toLowerCase()];
     if (puzzle === undefined) {
       puzzle = "other";
       report.warn(`NexusTimer category "${category}" is not known; it was marked "Other".`);
