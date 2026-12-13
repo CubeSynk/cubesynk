@@ -1,16 +1,10 @@
 packages:
   - packages/*
   - apps/*
-minimumReleaseAgeExclude:
-  - "@biomejs/biome@2.6.11"
-  - "@biomejs/cli-android-arm64@2.6.11"
-  - "@biomejs/cli-android-x64@2.6.11"
-  - "@biomejs/cli-darwin-arm64@2.6.11"
-  - "@biomejs/cli-darwin-x64@2.6.11"
-  - "@biomejs/cli-linux-arm64-musl@2.6.11"
-  - "@biomejs/cli-linux-arm64@2.6.11"
-  - "@biomejs/cli-linux-x64-musl@2.6.11"
-  - "@biomejs/cli-linux-x64@2.6.11"
-  - "@biomejs/cli-win32-arm64@2.6.11"
-  - "@biomejs/cli-win32-x64@2.6.11"
-  - svelte@5.61.0
+
+# Supply chain (Semgrep pnpm rules): wait 7 days before installing new releases, never
+# let a transitive dependency come from git or a tarball URL, and refuse a version whose
+# publishing trust is weaker than an earlier one.
+minimumReleaseAge: 10080
+blockExoticSubdeps: true
+trustPolicy: no-downgrade
