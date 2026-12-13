@@ -22,7 +22,7 @@ Your files are read in your browser. Nothing is uploaded.
 
 - App: https://cubesynk.myptr.cc (staging: https://staging.cubesynk.myptr.cc)
 - Docs and format spec: https://docs.cubesynk.myptr.cc
-- Design: [`docs/interface.md`](docs/interface.md) and the Figma file linked there
+- Design: [`docs/interface.md`](docs/interface.md) and [`design/`](design/README.md) (Open Design system and screens)
 - Architecture and decisions: [`docs/architecture.md`](docs/architecture.md), [`docs/adr/`](docs/adr)
 
 ## Repository layout
