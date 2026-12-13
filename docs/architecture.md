@@ -23,7 +23,7 @@ C4Container
   Person(cuber, "Cuber")
   Person(dev, "Developer")
   System_Boundary(b, "CubeSynk") {
-    Container(web, "Web app", "Svelte 5, Vite, PWA", "Static, served by Cloudflare Workers (assets)")
+    Container(web, "Web app", "Svelte 5, Vite, PWA", "Static, hosted on Vercel")
     Container(worker, "Conversion worker", "Web Worker", "Runs core off the main thread")
     Container(core, "@cubesynk/core", "TypeScript library", "Model, schema, readers, writers, merge, dedupe, report")
     Container(cli, "cubesynk CLI", "Node.js", "convert, merge, inspect")
@@ -104,7 +104,7 @@ Nothing is stored between visits unless the user asks (v1: nothing at all).
 
 | Environment | URL | Trigger |
 |---|---|---|
-| Preview | `pr-<n>-cubesynk-staging.<account>.workers.dev` | pull request |
+| Preview | `*.vercel.app` (project `cubesynk-staging`) | pull request |
 | Staging | https://staging.cubesynk.myptr.cc | merge to `main` |
 | Production | https://cubesynk.myptr.cc | release `vX.Y.Z` |
 | Docs | https://docs.cubesynk.myptr.cc | merge to `main` in `docs` |
@@ -121,7 +121,7 @@ See `security.md`.
 | [0001](adr/0001-no-backend-in-v1.md) | No backend in v1; everything runs in the browser |
 | [0002](adr/0002-stack.md) | TypeScript monorepo (pnpm), Svelte 5 + Vite, Valibot, Vitest, Playwright |
 | [0003](adr/0003-clean-room-and-license.md) | Own implementation from documented formats; MIT license |
-| [0004](adr/0004-hosting.md) | App on Cloudflare Workers static assets; docs on GitHub Pages |
+| [0004](adr/0004-hosting.md) | Static app on Vercel (staging and production projects); docs on GitHub Pages |
 | [0005](adr/0005-canonical-format.md) | CubeSynk Format v1: JSON, lossless, versioned, JSON Schema |
 | [0006](adr/0006-deduplication.md) | Solve matching rule for merges |
 | [0007](adr/0007-puzzle-ids.md) | WCA event IDs as canonical puzzle IDs |

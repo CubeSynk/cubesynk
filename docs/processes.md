@@ -22,7 +22,7 @@
 | | Preview | Staging | Production |
 |---|---|---|---|
 | When | every PR from this repo | every merge to `main` | every web app release |
-| URL | `*.workers.dev` (comment on the PR) | staging.cubesynk.myptr.cc | cubesynk.myptr.cc |
+| URL | `*.vercel.app` (comment on the PR) | staging.cubesynk.myptr.cc | cubesynk.myptr.cc |
 | Approval | none | none | `production` environment reviewer |
 | Indexed | no | no | yes |
 

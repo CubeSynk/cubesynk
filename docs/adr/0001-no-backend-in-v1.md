@@ -22,5 +22,5 @@ Everything runs in the browser (Web Worker). No API, no database, no accounts in
 ## Consequences
 
 - Hosting is static. CSP can forbid every network call except same-origin assets.
-- Cloud sync or shared archives, if wanted later, need a new ADR (Workers + D1/R2,
-  `api.cubesynk.myptr.cc`), with opt-in and end-to-end encryption to consider.
+- Cloud sync or shared archives, if wanted later, need a new ADR. Supabase (database,
+  auth, storage) and Vercel are already connected and would be the first options.

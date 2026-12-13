@@ -16,7 +16,7 @@
 | Malicious input | crafted backup causes XSS, freeze or prototype pollution | schema validation; size limit (50 MB) and solve limit; text rendered as text only (no `innerHTML`); `__proto__`/`constructor` keys rejected; fuzz tests with fast-check; parsing in a Worker with a timeout |
 | Data corruption | writer produces a file that breaks the target app | round-trip tests; our reader must accept every file we write; manual import test per app before each writer ships; csTimer replacement warning |
 | Spoofing | look-alike site | HSTS; custom domain only; docs link to the canonical URL |
-| Secret leak | Cloudflare token in a commit or log | secrets only in GitHub org secrets; push protection; gitleaks in CI |
+| Secret leak | Vercel or Cloudflare token in a commit or log | secrets only in GitHub org secrets; push protection; gitleaks in CI |
 | Denial of service | traffic spike | static assets at the edge; nothing to overload |
 
 ## HTTP headers (both environments)

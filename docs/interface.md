@@ -1,76 +1,52 @@
-# Interface: CubeSynk web app
+# Interface: CubeSynk
 
-Clickable prototype: `design/prototype/index.html` (open in a browser; fake data).
+The visual design lives in Figma. This document holds the brief, the screen map and the
+states; it deliberately has no colors or fonts of its own.
+
+- Figma file: https://www.figma.com/design/RmHclWVN5rh56tvNvxxjiV
+- Rule (NFR-13): no generic template look. Every screen comes from the chosen direction.
+
+## Visual brief
+
+- **Audience:** speedcubers, mostly 13–30, on phones between solves and on laptops at
+  home; competitive, numbers-obsessed, fluent in notation (R U R' U'), WCA culture.
+- **Tone:** precise and sporty, a little playful; it should feel like it belongs to
+  cubing, not like a generic SaaS tool.
+- **Raw material from the cubing world:** the six face colors; the cube net (unfolded
+  cube); stickers and the black plastic between them; move notation; Stackmat timers and
+  their segmented displays; WCA scorecards and results tables; the 15-second inspection;
+  PB moments.
+- **Avoid:** rounded gray cards everywhere, random teal/purple accents, centered hero
+  with a dashed drop zone, system fonts, stock icons, gradients.
+- **Data first:** times are the hero. Tabular figures, strong hierarchy for bests and
+  means, penalties readable at a glance (`+2`, `DNF`).
 
 ## Screen map
 
 ```mermaid
 flowchart LR
-  H[Home: drop files] -->|files read| W[Workspace: sources + sessions]
-  W --> E[Export panel: target, report, download]
-  W --> R[Report drawer]
-  E --> R
-  H --> G[Docs: how to export from each app]
+  L[Landing] --> C[Converter]
+  C --> SR[Source detail + read report]
+  C --> M[Session mapping: rename, puzzle, merge, drop]
+  C --> EX[Export: target, report, warnings, download]
+  L --> G[Docs: how to export from each app]
 ```
 
-One page, three states. No routing needed beyond `#workspace` for the back button.
-
-## 1. Home
-
-- Title and one line: "Convert and merge speedcubing timer backups. Your files never
-  leave your device."
-- Large drop zone with a **Choose files** button (keyboard and screen-reader path).
-- Supported apps row (csTimer, Twisty Timer, NexusTimer) with "How do I export?" links
-  to the docs guide for each.
-- Footer: privacy note, docs, GitHub, version.
-
-## 2. Workspace
-
-- **Sources** (left column, top on mobile): one card per file: app, file name, sessions,
-  solves, warnings count; remove button. Unrecognized or damaged files show a red card
-  with the reason ("Not a csTimer, Twisty Timer or NexusTimer backup", "Line 431: bad
-  penalty value") and stay out of the merge.
-- **Add more files** button.
-- **Sessions** (main area), grouped by puzzle. Row: checkbox, name (inline edit),
-  puzzle (select), source badges, solves, date range, best, mean. Selecting two or more
-  enables **Merge sessions**; any selection enables **Remove**.
-- **Duplicates**: "Remove duplicates across sources" toggle (on), with the count found.
-- Totals bar: sessions, solves, duplicates removed. Primary button **Export**.
-
-## 3. Export panel (side sheet; full screen on mobile)
-
-- Target: CubeSynk (recommended archive), csTimer, Twisty Timer, NexusTimer.
-- Summary of the report for that target: "All data kept" or a list such as
-  "Phases dropped on 120 solves (Twisty Timer has no phases)".
-- csTimer target shows a warning box: "Importing into csTimer replaces everything in
-  csTimer. If csTimer has solves you want to keep, add its backup here first."
-- **Download** button; file name `cubesynk-<target>-<date>.<ext>`.
+| Screen | Purpose | Key content |
+|---|---|---|
+| Landing | explain in 5 seconds, start converting | what it does, supported apps, privacy promise (files never leave the device), start button, links to export guides |
+| Converter | drop files and see what is inside | source per file (app, solves, sessions, problems), sessions grouped by puzzle with count, dates, best, mean; duplicates found |
+| Session mapping | fix what the apps got wrong | rename, change puzzle, merge sessions, drop sessions |
+| Source detail | trust the conversion | read report: adjustments, skipped rows with reasons |
+| Export | file for an app | target (CubeSynk, csTimer, Twisty Timer, NexusTimer), report of what the target loses, csTimer replacement warning, download |
 
 ## States
 
-| State | Behavior |
-|---|---|
-| Empty | Home |
-| Reading | per-file progress in its card; UI stays usable |
-| Error | card with message and "Report a problem" link (opens a prefilled GitHub issue **without** file content) |
-| Large file | progress percentage; never blocks typing or scrolling |
-| Offline | works; a small badge says "Offline ready" after first load |
-
-## Visual guide
-
-- Light and dark themes following the system setting.
-- Colors: neutral grays; one accent (teal `#0f8f7e` light / `#3cc9b4` dark) for primary
-  actions; red only for errors; amber for warnings. Source apps identified by text
-  badges, not by their logos or brand colors.
-- Type: system UI stack; tabular numbers for times (`font-variant-numeric: tabular-nums`).
-- Times shown as `12.34`, `1:02.34`, `DNF(12.34)`, `12.34+`.
-- Spacing on a 4 px grid; radius 8 px; focus ring always visible.
-- Components: Button (primary, secondary, danger), FileCard, SessionRow, Select, Toggle,
-  Sheet, Alert, Badge.
+Empty, parsing with progress, partial success (some files rejected), error with the exact
+reason, large files (virtualized lists), offline (works after first visit).
 
 ## Accessibility
 
-- Every action reachable by keyboard in a logical order; drop zone has a real button.
-- Live region announces "3 files read, 2 350 solves, 41 duplicates".
-- Contrast AA in both themes; no information by color alone (badges carry text).
-- Respects `prefers-reduced-motion`.
+WCAG 2.2 AA in every direction: contrast, visible focus, keyboard path for drag-and-drop,
+live region announcing parse results, no meaning by color alone (face colors always paired
+with text), `prefers-reduced-motion` respected.

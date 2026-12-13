@@ -16,7 +16,8 @@ workflows, so a separate "on release" deploy workflow would need an extra person
   app, and writes the changelogs.
 - The release workflow deploys production itself, in a job that runs only when
   release-please reports a created release for the web app, under the `production`
-  environment (manual approval).
+  environment (manual approval): `vercel build` and `vercel deploy --prebuilt --prod`
+  to the `cubesynk` Vercel project, then smoke tests.
 - npm publishing (from v0.4) uses npm trusted publishing (OIDC), no npm token stored.
 
 ## Consequences

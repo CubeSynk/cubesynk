@@ -15,6 +15,7 @@ strong typing for the many format details; tests that run fast in CI.
 | Language | TypeScript, Rust→WASM | **TypeScript**: one language for core, web and CLI; files are small enough that JS is fast |
 | Monorepo | pnpm workspaces, npm, Nx | **pnpm workspaces**: simple, strict, fast |
 | UI | Svelte 5, React, Preact, vanilla | **Svelte 5 + Vite**: small bundles, little boilerplate for a handful of screens |
+| Styling | Tailwind, a UI kit, plain CSS | **plain CSS with tokens generated from the Figma variables**; no UI kit, so the look comes from our design (NFR-13) |
 | Validation | Valibot, Zod, hand-written | **Valibot**: small, tree-shakable, generates JSON Schema |
 | CSV | PapaParse, own | **own tiny parser** in core: the Twisty dialect is narrow and must be exact both ways |
 | Tests | Vitest, fast-check, Playwright, axe | **Vitest** (unit, round-trip), **fast-check** (property/fuzz), **Playwright** (e2e on 3 engines) + **axe** |

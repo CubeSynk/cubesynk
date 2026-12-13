@@ -17,14 +17,20 @@ owner before phase 3; anything not listed here needs a new approval.
 | Labels, milestones, issues | labels from the standard set plus `app:cstimer`, `app:twisty`, `app:nexus`, `area:core`, `area:web`, `area:cli`; milestones v0.1–v1.0; epics and stories from `requirements.md` | |
 | Fixtures | the owner's real csTimer and Twisty Timer backups in `fixtures/` (consent given 2026-12-12) | public |
 
-## Cloudflare (zone `myptr.cc`, account of the owner)
+## Vercel (team "Yam's projects")
 
-| Record or resource | Type | Target | Proxy |
+| Resource | Purpose |
+|---|---|
+| Project `cubesynk` | production, domain `cubesynk.myptr.cc` |
+| Project `cubesynk-staging` | staging (`staging.cubesynk.myptr.cc`) and PR previews |
+| Org secret `VERCEL_TOKEN`, variables `VERCEL_ORG_ID`, project IDs | CI deploys |
+
+## Cloudflare DNS (zone `myptr.cc`)
+
+| Record | Type | Target | Proxy |
 |---|---|---|---|
-| Worker `cubesynk` | static assets | — | — |
-| Worker `cubesynk-staging` | static assets | — | — |
-| `cubesynk.myptr.cc` | Workers custom domain | `cubesynk` | yes (created by Cloudflare) |
-| `staging.cubesynk.myptr.cc` | Workers custom domain | `cubesynk-staging` | yes (created by Cloudflare) |
+| `cubesynk.myptr.cc` | CNAME | `cname.vercel-dns.com` | no |
+| `staging.cubesynk.myptr.cc` | CNAME | `cname.vercel-dns.com` | no |
 | `docs.cubesynk.myptr.cc` | CNAME | `cubesynk.github.io` | no |
 | `_github-pages-challenge-cubesynk.cubesynk.myptr.cc` | TXT | value shown by GitHub | no |
 
@@ -33,7 +39,7 @@ record carries the comment `cubesynk`.
 
 ## Deploys
 
-- Preview: each PR from the repository (workers.dev URL commented on the PR).
+- Preview: each PR from the repository (vercel.app URL commented on the PR).
 - Staging: automatic on each merge to `main`.
 - Production: on each web app release, after approval in the `production` environment.
 
@@ -49,20 +55,21 @@ record carries the comment `cubesynk`.
 
 ## Costs
 
-Expected: zero (GitHub Free, Cloudflare Free, Workers free tier, GitHub Pages).
+Expected: zero (GitHub Free, GitHub Pages, Vercel Hobby, Cloudflare Free for DNS).
+Note: Vercel Hobby is for non-commercial use; CubeSynk is a free open-source project.
 
 ## Needs from the owner
 
-1. Edit the Cloudflare API token: add **Account › Workers Scripts › Edit** (today it only
-   reads). Also **roll** it, since it was pasted in a chat, and store the new value with
-   `gh secret set CLOUDFLARE_API_TOKEN --org CubeSynk` (it prompts; nothing in the chat).
-2. Open **Workers & Pages** in the Cloudflare dashboard once, so the account's
-   `workers.dev` subdomain exists (needed for PR previews).
+1. **Roll** the Cloudflare API token (it was pasted in a chat). It only needs DNS edit on
+   `myptr.cc` now. Store the new value with `gh secret set CLOUDFLARE_API_TOKEN --org CubeSynk`
+   (it prompts; nothing in the chat).
+2. Create a Vercel access token (Account Settings › Tokens, scope "Yam's projects") and
+   store it with `gh secret set VERCEL_TOKEN --org CubeSynk`.
 3. Put the csTimer and Twisty Timer backup files in `C:\Users\yam\Programming\cubesynk\fixtures\incoming\`
    (and a NexusTimer backup, if you have one).
 4. Later (v0.4): create the npm org `cubesynk` and enable trusted publishing.
 
 ## Not included
 
-Backend, accounts, analytics, paid Cloudflare features, wildcard `*.cubesynk.myptr.cc`
+Backend, accounts, analytics (Supabase stays available if a cloud library is wanted later), paid features, wildcard `*.cubesynk.myptr.cc`
 (not needed: no per-user subdomains in v1).
