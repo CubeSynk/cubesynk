@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+.vercel/
+test-results/
+playwright-report/
+*.log
+.DS_Store
+fixtures/incoming/*
+!fixtures/incoming/.gitkeep
+.claude/

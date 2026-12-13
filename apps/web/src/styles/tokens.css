@@ -1,0 +1,32 @@
+/* Scorecard tokens. Source of truth: Figma variables (file linked in docs/interface.md). */
+:root {
+  --paper-base: #f2ebdd;
+  --paper-shade: #e8dfcc;
+  --ink-strong: #161412;
+  --ink-muted: #6e665a;
+  --ink-rule-dark: #4a453e;
+  --judge-red: #d7261e;
+  --judge-red-wash: #f4d3c8;
+  --stackmat-body: #1b1d17;
+  --stackmat-segment: #e8ff7a;
+  --stackmat-label: #8c9466;
+  --state-ok: #2f6b3a;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  --border-rule: 1px;
+  --border-box: 1.5px;
+  --border-heavy: 3px;
+  --radius-lcd: 6px;
+
+  --font-sans: "Archivo", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+  --font-segment: "Doto", monospace;
+}
