@@ -11,12 +11,12 @@ Your files are read in your browser. Nothing is uploaded.
 
 ## Supported apps
 
-| App | Read | Write |
-|---|---|---|
-| csTimer | planned (v0.2) | planned (v0.3) |
+| App          | Read           | Write          |
+| ------------ | -------------- | -------------- |
+| csTimer      | planned (v0.2) | planned (v0.3) |
 | Twisty Timer | planned (v0.2) | planned (v0.3) |
-| NexusTimer | planned (v0.2) | planned (v0.3) |
-| CubeDesk | planned (v0.4) | |
+| NexusTimer   | planned (v0.2) | planned (v0.3) |
+| CubeDesk     | planned (v0.4) |                |
 
 ## Links
 

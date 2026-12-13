@@ -1,0 +1,37 @@
+{
+  "name": "@cubesynk/core",
+  "version": "0.0.0",
+  "description": "CubeSynk format, readers and writers for speedcubing timer backups",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/CubeSynk/cubesynk",
+    "directory": "packages/core"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "valibot": "1.6.0"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "5.1.2",
+    "fast-check": "4.11.0",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}
