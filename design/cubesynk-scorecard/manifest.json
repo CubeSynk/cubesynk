@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "od-design-system-project/v1",
+  "id": "cubesynk-scorecard",
+  "name": "CubeSynk Scorecard",
+  "category": "Themed & Unique",
+  "description": "CubeSynk's interface: a WCA scorecard on warm paper, ruled boxes, the judge's red pen, and a Stackmat segmented display for the one big number on a screen.",
+  "source": {
+    "type": "user",
+    "origin": "github.com/CubeSynk/cubesynk/tree/main/design/cubesynk-scorecard (migrated from the Figma file RmHclWVN5rh56tvNvxxjiV)"
+  },
+  "files": {
+    "design": "DESIGN.md",
+    "tokens": "tokens.css",
+    "components": "components.html"
+  },
+  "usage": "USAGE.md",
+  "importMode": "normalized",
+  "craft": {
+    "applies": [],
+    "suggested": ["color", "accessibility-baseline"],
+    "exemptions": []
+  }
+}

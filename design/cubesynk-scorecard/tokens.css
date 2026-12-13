@@ -1,0 +1,94 @@
+/* design-systems/cubesynk-scorecard/tokens.css
+ * CubeSynk "Scorecard": a WCA scorecard on warm paper, ruled boxes, the judge's red pen,
+ * and a Stackmat segmented display for the one big number on a screen.
+ * Shared schema tokens first, then brand extensions (prefixed by role).
+ */
+
+@font-face { font-family: "Archivo"; font-weight: 400; font-display: swap; src: url("fonts/archivo-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Archivo"; font-weight: 500; font-display: swap; src: url("fonts/archivo-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Archivo"; font-weight: 800; font-display: swap; src: url("fonts/archivo-latin-800-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-display: swap; src: url("fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 600; font-display: swap; src: url("fonts/ibm-plex-mono-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Doto"; font-weight: 700; font-display: swap; src: url("fonts/doto-latin-700-normal.woff2") format("woff2"); }
+
+:root {
+  /* identity */
+  --bg: #f2ebdd;            /* paper/base */
+  --surface: #f2ebdd;       /* boxes are drawn on the paper itself */
+  --surface-warm: #e8dfcc;  /* paper/shade: alternate rows, disabled */
+  --fg: #161412;            /* ink/strong */
+  --fg-2: var(--fg);
+  --muted: #6e665a;         /* ink/muted: box labels, secondary text */
+  --meta: #6e665a;
+  --border: #161412;        /* rules are ink */
+  --border-soft: #4a453e;   /* ink/rule-dark */
+  --accent: #d7261e;        /* judge/red: only what a judge would mark */
+  --accent-on: #f2ebdd;
+  --accent-hover: color-mix(in oklab, var(--accent), black 10%);
+  --accent-active: color-mix(in oklab, var(--accent), black 18%);
+  --success: #2f6b3a;       /* state/ok */
+  --warn: #d7261e;
+  --danger: #d7261e;
+
+  /* type */
+  --font-display: "Archivo", "Arial Narrow", sans-serif;
+  --font-body: "Archivo", "Arial", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", monospace;
+  --text-xs: 11px;
+  --text-sm: 13px;
+  --text-base: 15px;
+  --text-lg: 17px;
+  --text-xl: 22px;
+  --text-2xl: 30px;
+  --text-3xl: 44px;
+  --text-4xl: 64px;
+  --leading-body: 1.5;
+  --leading-tight: 1;
+  --tracking-display: -0.01em;
+
+  /* space and layout */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --section-y-desktop: 64px;
+  --section-y-tablet: 48px;
+  --section-y-phone: 32px;
+  --container-max: 1120px;
+  --container-gutter-desktop: 40px;
+  --container-gutter-tablet: 24px;
+  --container-gutter-phone: 16px;
+
+  /* shape: square paper boxes; only the Stackmat is rounded */
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-pill: 0;
+  --elev-flat: none;
+  --elev-ring: 0 0 0 1.5px var(--fg);
+  --elev-raised: 4px 4px 0 var(--fg); /* offset print, never a blur */
+  --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--fg);
+
+  /* motion */
+  --motion-fast: 120ms;
+  --motion-base: 200ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* brand extensions */
+  --paper-shade: #e8dfcc;
+  --judge-red-wash: #f4d3c8;
+  --stackmat-body: #1b1d17;
+  --stackmat-segment: #e8ff7a;
+  --stackmat-label: #8c9466;
+  --rule-hair: 1px;
+  --rule-box: 1.5px;
+  --rule-heavy: 3px;
+  --radius-lcd: 6px;
+  --font-segment: "Doto", "IBM Plex Mono", monospace;
+  --tracking-label: 0.08em;
+  --space-10: 40px;
+}
