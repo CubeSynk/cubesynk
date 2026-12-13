@@ -9,3 +9,9 @@ playwright-report/
 fixtures/incoming/*
 !fixtures/incoming/.gitkeep
 .claude/
+
+# local secrets: never committed (secrets live in GitHub org secrets)
+.env
+.env.*
+!.env.example
+.vercel/

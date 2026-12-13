@@ -1,0 +1,43 @@
+name: DNS
+
+# Creates the DNS-only CNAMEs for CubeSynk in the Cloudflare zone myptr.cc.
+# Idempotent; refuses to touch a name that already has a different record.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  records:
+    runs-on: ubuntu-latest
+    env:
+      CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      ZONE: myptr.cc
+    steps:
+      - name: Create CNAMEs
+        run: |
+          set -euo pipefail
+          api() { curl -fsS -H "Authorization: Bearer $CF_TOKEN" -H "Content-Type: application/json" "$@"; }
+          zone=$(api "https://api.cloudflare.com/client/v4/zones?name=$ZONE" | jq -r '.result[0].id')
+          [ -n "$zone" ] && [ "$zone" != null ] || { echo "zone $ZONE not found"; exit 1; }
+          while read -r name target; do
+            fqdn="$name.$ZONE"
+            existing=$(api "https://api.cloudflare.com/client/v4/zones/$zone/dns_records?name=$fqdn")
+            count=$(echo "$existing" | jq '.result | length')
+            if [ "$count" = 0 ]; then
+              body=$(jq -nc --arg n "$fqdn" --arg c "$target" '{type:"CNAME",name:$n,content:$c,proxied:false,ttl:1,comment:"CubeSynk (dns.yml)"}')
+              api -X POST "https://api.cloudflare.com/client/v4/zones/$zone/dns_records" -d "$body" > /dev/null
+              echo "created $fqdn → $target"
+            elif echo "$existing" | jq -e --arg c "$target" '.result | length == 1 and .[0].type == "CNAME" and .[0].content == $c' > /dev/null; then
+              echo "ok      $fqdn → $target"
+            else
+              echo "::error::$fqdn already has other records; left untouched"
+              echo "$existing" | jq -c '.result[] | {type, content}'
+              exit 1
+            fi
+          done <<'EOF'
+          cubesynk cname.vercel-dns.com
+          staging.cubesynk cname.vercel-dns.com
+          docs.cubesynk cubesynk.github.io
+          EOF
