@@ -68,4 +68,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           URL: ${{ steps.deploy.outputs.url }}
           PR: ${{ github.event.pull_request.number }}
-        run: gh pr comment "$PR" --edit-last --create-if-none --body "Preview: $URL (Vercel login required; \`${GITHUB_SHA::7}\`)"
+        run: |
+          gh pr comment "$PR" --edit-last --create-if-none --body "Preview: $URL (Vercel login required)"
