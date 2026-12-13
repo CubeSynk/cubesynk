@@ -1,0 +1,71 @@
+name: Deploy
+
+# Preview on each pull request from this repository, staging on each push to main,
+# production by hand (and later from release-please, #8) after approval.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Where to deploy
+        type: choice
+        options: [staging, production]
+        default: staging
+  workflow_call:
+    inputs:
+      target:
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ github.event_name == 'pull_request' && github.ref || inputs.target || 'staging' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  deploy:
+    # Forks and Dependabot get no secrets: no preview for them.
+    if: >-
+      github.event_name != 'pull_request' ||
+      (github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]')
+    runs-on: ubuntu-latest
+    environment:
+      name: ${{ github.event_name == 'pull_request' && 'preview' || inputs.target || 'staging' }}
+      url: ${{ steps.deploy.outputs.url }}
+    permissions:
+      contents: read
+      pull-requests: write
+    env:
+      TARGET: ${{ github.event_name == 'pull_request' && 'preview' || inputs.target || 'staging' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @cubesynk/web... build
+      - name: Deploy to Vercel
+        id: deploy
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ env.TARGET == 'production' && vars.VERCEL_PROJECT_ID_PRODUCTION || vars.VERCEL_PROJECT_ID_STAGING }}
+        run: node scripts/vercel-deploy.mjs "$TARGET"
+      - name: Smoke test
+        if: env.TARGET != 'preview'
+        env:
+          HOST: ${{ env.TARGET == 'production' && 'https://cubesynk.myptr.cc' || 'https://staging.cubesynk.myptr.cc' }}
+        run: node scripts/smoke.mjs "$HOST" "$TARGET"
+      - name: Comment the preview URL
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          URL: ${{ steps.deploy.outputs.url }}
+          PR: ${{ github.event.pull_request.number }}
+        run: gh pr comment "$PR" --edit-last --create-if-none --body "Preview: $URL (Vercel login required; \`${GITHUB_SHA::7}\`)"
