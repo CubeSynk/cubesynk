@@ -123,7 +123,12 @@ while (!["READY", "ERROR", "CANCELED"].includes(state)) {
 }
 if (state !== "READY") fail(`deployment ${created.id} ended ${state}`);
 
-const url = `https://${created.url}`;
+// The host comes from the API response: accept only a plain *.vercel.app host before it
+// reaches GITHUB_OUTPUT, so a crafted value can never inject extra outputs.
+const host = String(created.url ?? "");
+if (!/^[a-z0-9-]+\.vercel\.app$/.test(host))
+  fail(`unexpected deployment host: ${JSON.stringify(host.slice(0, 100))}`);
+const url = `https://${host}`;
 if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `url=${url}\n`);
 console.log(`${target} deployment ready`);
 console.log(url);
