@@ -23,7 +23,7 @@ owner before phase 3; anything not listed here needs a new approval.
 |---|---|
 | Project `cubesynk` | production, domain `cubesynk.myptr.cc` |
 | Project `cubesynk-staging` | staging (`staging.cubesynk.myptr.cc`) and PR previews |
-| Org secret `VERCEL_TOKEN`, variables `VERCEL_ORG_ID`, project IDs | CI deploys |
+| Org secret `VERCEL_TOKEN`; repo variables `VERCEL_ORG_ID` (`team_kVNy7AmD45ZCyaspXYoLk40X`), `VERCEL_PROJECT_ID_PRODUCTION` (`prj_LaelmrWauoUZArr32X8U5wKYJdLa`), `VERCEL_PROJECT_ID_STAGING` (`prj_poKndFpFwOFemBSZXizpAfYVYga7`) | CI deploys (done 2026-12-13) |
 
 ## Cloudflare DNS (zone `myptr.cc`)
 
@@ -60,12 +60,11 @@ Note: Vercel Hobby is for non-commercial use; CubeSynk is a free open-source pro
 
 ## Needs from the owner
 
-1. **Roll** the Cloudflare API token (it was pasted in a chat). It only needs DNS edit on
-   `myptr.cc` now. Store the new value with `gh secret set CLOUDFLARE_API_TOKEN --org CubeSynk`
-   (it prompts; nothing in the chat).
-2. Create a Vercel access token (Account Settings › Tokens, scope "Yam's projects") and
-   store it with `gh secret set VERCEL_TOKEN --org CubeSynk`.
-3. Put the csTimer and Twisty Timer backup files in `C:\Users\yam\Programming\cubesynk\fixtures\incoming\`
+1. ~~Roll the Cloudflare token~~: kept, per the owner (only used for DNS). **But** it has a
+   client IP filter, so GitHub runners get error 9109. Remove the IP filter in Cloudflare
+   (My Profile › API Tokens › edit › Client IP Address Filtering) or allow GitHub's
+   ranges; then run the DNS workflow.
+2. ~~Vercel token~~: done 2026-12-13 (org secret `VERCEL_TOKEN`, visible to `cubesynk` only).3. Put the csTimer and Twisty Timer backup files in `C:\Users\yam\Programming\cubesynk\fixtures\incoming\`
    (and a NexusTimer backup, if you have one).
 4. Later (v0.4): create the npm org `cubesynk` and enable trusted publishing.
 

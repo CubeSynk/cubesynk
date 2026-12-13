@@ -33,9 +33,12 @@ DNS: CNAME records, **DNS only** (grey cloud), to `cname.vercel-dns.com` and
 
 ## Consequences
 
-- CI deploys with the Vercel CLI (`vercel build` + `vercel deploy --prebuilt`) and a
-  Vercel token stored as an org secret, so GitHub Actions decides when each environment
+- CI deploys through the Vercel REST API (`scripts/vercel-deploy.mjs`: upload by SHA-1,
+  then create the deployment) with a Vercel token stored as an org secret, so GitHub Actions decides when each environment
   changes. This also avoids the Hobby plan limit on Git integration with organization
   repositories; staging as its own project avoids paid custom environments.
-- Headers (CSP, HSTS, `noindex` on staging) live in `vercel.json`, generated per
-  environment at build time.
+- Headers (CSP, HSTS, `noindex` outside production) live in a `vercel.json` the deploy
+  script generates per environment.
+- Update 2026-12-13: the Vercel CLI was dropped. It is published by npm trusted publishing
+  without a provenance attestation, which `trustPolicy: no-downgrade` rejects; a small
+  script on Node's `fetch` does the same with no dependency and no policy exception.
