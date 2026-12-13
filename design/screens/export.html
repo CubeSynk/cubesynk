@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CubeSynk - Export</title>
+<link rel="stylesheet" href="../cubesynk-scorecard/tokens.css">
+<link rel="stylesheet" href="../cubesynk-scorecard/components.css">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body>
+<div class="page">
+  <header class="form-head">
+    <a class="brand" href="landing.html" aria-label="CubeSynk home">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="brand-name">CUBESYNK</span>
+    </a>
+    <span class="label form-id">Form CS-1 · Timer backup converter</span>
+    <nav class="nav" aria-label="Main">
+      <a href="converter.html" aria-current="page">Convert</a><a href="#">Format</a><a href="#">Docs</a><a href="https://github.com/CubeSynk">GitHub</a>
+    </nav>
+  </header>  <main>
+    <section class="stack" aria-labelledby="s3">
+      <h2 class="step" id="s3"><b>3</b><span class="label">Export</span></h2>
+      <div class="export-grid">
+        <div class="stackmat" role="img" aria-label="124 solves ready">
+          <output>124</output>
+          <span class="label">Solves ready</span>
+        </div>
+        <fieldset class="options" style="margin: 0; padding: 0">
+          <legend class="label" style="padding-bottom: var(--space-2)">Target app</legend>
+          <label class="option"><input type="radio" name="t"><span><strong>CubeSynk</strong><br><span class="sub">Everything kept. Open it here again later.</span></span></label>
+          <label class="option"><input type="radio" name="t" checked><span><strong>csTimer</strong><br><span class="sub">Replaces all csTimer data on import.</span></span></label>
+          <label class="option"><input type="radio" name="t"><span><strong>Twisty Timer</strong><br><span class="sub">Loses phase times.</span></span></label>
+          <label class="option"><input type="radio" name="t"><span><strong>NexusTimer</strong><br><span class="sub">Adds to your cubes.</span></span></label>
+        </fieldset>
+      </div>
+    </section>
+
+    <section class="stack" aria-labelledby="s4">
+      <h2 class="step" id="s4"><b>4</b><span class="label">What csTimer gets</span></h2>
+      <div class="row" style="align-items: stretch">
+        <div class="report" style="flex: 1; min-width: 280px">
+          <h3>Adjusted</h3>
+          <ul>
+            <li><span class="n">65</span><span>dates rounded to the second (csTimer keeps seconds)</span></li>
+            <li><span class="n">3</span><span>sessions renumbered 1 to 3 in your order</span></li>
+          </ul>
+        </div>
+        <div class="report" style="flex: 1; min-width: 280px">
+          <h3>Lost</h3>
+          <ul>
+            <li><span class="n">0</span><span>nothing: csTimer holds every field of these solves</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="note warn" role="alert"><span class="label">Judge's note · before you import</span>Importing this file into csTimer <strong>replaces everything</strong> csTimer has now. If csTimer has solves that are not in this file, export them first and add them here.</div>
+      <div class="row">
+        <button class="btn btn-judge" type="button">Download cstimer_20261213_031500.txt</button>
+        <a class="btn" href="converter.html">← Back to sessions</a>
+      </div>
+    </section>
+  </main>  <footer class="form-foot">
+    <p>Your files never leave this browser.</p>
+    <p class="label">Judge's signature <span class="sig"></span> · MIT · v0.3</p>
+  </footer>
+</div>
+</body>
+</html>
