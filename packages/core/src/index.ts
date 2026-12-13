@@ -1,2 +1,20 @@
+export {
+  APPS,
+  type AppId,
+  type CubeSynkDocument,
+  DocumentSchema,
+  FormatError,
+  type Origin,
+  PENALTIES,
+  type Penalty,
+  parseDocument,
+  result,
+  SCHEMA_URL,
+  type Session,
+  type Solve,
+  type Source,
+} from "./model.js";
+export { isPuzzleId, PUZZLE_NAMES, PUZZLES, type PuzzleId } from "./puzzles.js";
+
 /** Version of the CubeSynk document format this library reads and writes. */
 export const FORMAT_VERSION = 1;
